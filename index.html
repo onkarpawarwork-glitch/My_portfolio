@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onkar Pawar — Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Onkar Pawar — Full Stack Java Developer skilled in React, Spring Boot, MySQL, and modern web technologies." />
+  <meta name="author" content="Onkar Pawar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================
+       DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+       ======================================================== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Colors */
+      --bg-primary: #07070d;
+      --bg-secondary: #0e0e18;
+      --bg-tertiary: #151525;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --accent-1: #6c63ff;
+      --accent-2: #00d4ff;
+      --accent-3: #a855f7;
+      --accent-gradient: linear-gradient(135deg, #6c63ff 0%, #00d4ff 100%);
+      --accent-gradient-2: linear-gradient(135deg, #a855f7 0%, #6c63ff 100%);
+      --text-primary: #e8e8f0;
+      --text-secondary: #7a7a9a;
+      --text-muted: #4a4a6a;
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-bg-hover: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(255, 255, 255, 0.15);
+      --glow-accent: rgba(108, 99, 255, 0.25);
+      --glow-cyan: rgba(0, 212, 255, 0.2);
+
+      /* Typography */
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing */
+      --section-padding: clamp(60px, 10vw, 120px);
+      --container-max: 1200px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-1) var(--bg-primary);
+    }
+
+    html::-webkit-scrollbar { width: 6px; }
+    html::-webkit-scrollbar-track { background: var(--bg-primary); }
+    html::-webkit-scrollbar-thumb { background: var(--accent-1); border-radius: 3px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--accent-1);
+      color: #fff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover { color: var(--accent-1); }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+
+    /* ========================================================
+       ANIMATED BACKGROUND — DOT GRID
+       ======================================================== */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    .bg-gradient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .bg-orb-1 {
+      width: 500px; height: 500px;
+      background: var(--accent-1);
+      top: -150px; left: -150px;
+      animation: orbDrift1 20s ease-in-out infinite;
+    }
+
+    .bg-orb-2 {
+      width: 400px; height: 400px;
+      background: var(--accent-2);
+      bottom: -100px; right: -100px;
+      animation: orbDrift2 25s ease-in-out infinite;
+    }
+
+    .bg-orb-3 {
+      width: 300px; height: 300px;
+      background: var(--accent-3);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbDrift3 18s ease-in-out infinite;
+      opacity: 0.2;
+    }
+
+    @keyframes orbDrift1 {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(80px, 60px); }
+      66% { transform: translate(-40px, 100px); }
+    }
+
+    @keyframes orbDrift2 {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(-70px, -50px); }
+      66% { transform: translate(50px, -80px); }
+    }
+
+    @keyframes orbDrift3 {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-40%, -60%) scale(1.3); }
+    }
+
+    /* ========================================================
+       GLASSMORPHISM UTILITIES
+       ======================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.3),
+        0 0 30px var(--glow-accent);
+    }
+
+    /* ========================================================
+       FLOATING / ANTIGRAVITY KEYFRAMES
+       ======================================================== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(1.5deg); }
+      50% { transform: translateY(-20px) rotate(0deg); }
+      75% { transform: translateY(-8px) rotate(-1.5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(10px) rotate(-1deg); }
+      50% { transform: translateY(18px) rotate(0deg); }
+      75% { transform: translateY(6px) rotate(1deg); }
+    }
+
+    @keyframes floatSpin {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-15px) rotate(180deg) scale(1.05); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(108, 99, 255, 0.15); }
+      50% { box-shadow: 0 0 40px rgba(108, 99, 255, 0.35); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .antigravity {
+      will-change: transform;
+      animation: float ease-in-out infinite;
+    }
+
+    .antigravity-reverse {
+      will-change: transform;
+      animation: floatReverse ease-in-out infinite;
+    }
+
+    .float-1 { animation-duration: 5s;   animation-delay: -0.5s; }
+    .float-2 { animation-duration: 6.5s; animation-delay: -2s; }
+    .float-3 { animation-duration: 4.5s; animation-delay: -1s; }
+    .float-4 { animation-duration: 7s;   animation-delay: -3s; }
+    .float-5 { animation-duration: 5.5s; animation-delay: -1.5s; }
+    .float-6 { animation-duration: 6s;   animation-delay: -4s; }
+    .float-7 { animation-duration: 4s;   animation-delay: -2.5s; }
+    .float-8 { animation-duration: 7.5s; animation-delay: -0.8s; }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .antigravity, .antigravity-reverse,
+      .bg-orb-1, .bg-orb-2, .bg-orb-3 {
+        animation: none !important;
+      }
+      .parallax-element {
+        transform: none !important;
+      }
+    }
+
+    /* ========================================================
+       SCROLL REVEAL
+       ======================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+    .reveal-delay-7 { transition-delay: 0.7s; }
+    .reveal-delay-8 { transition-delay: 0.8s; }
+
+    /* ========================================================
+       GRADIENT TEXT
+       ======================================================== */
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-2 {
+      background: var(--accent-gradient-2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ========================================================
+       NAVBAR
+       ======================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: all 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(7, 7, 13, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 10px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent-1); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .nav-hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        background: rgba(7, 7, 13, 0.95);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        padding: 100px 40px;
+        gap: 24px;
+        transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border-left: 1px solid var(--glass-border);
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.1rem; }
+    }
+
+    /* ========================================================
+       SECTION COMMON
+       ======================================================== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: var(--section-padding) 0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-1);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 50px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--accent-gradient);
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+
+    /* ========================================================
+       HERO SECTION
+       ======================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-2);
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--glow-accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--glow-accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-1);
+      background: rgba(108, 99, 255, 0.08);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Hero floating icons constellation */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-avatar-ring {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    .hero-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -15px;
+      border-radius: 50%;
+      border: 1px dashed rgba(108, 99, 255, 0.2);
+      animation: floatSpin 30s linear infinite;
+    }
+
+    .hero-avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -35px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 212, 255, 0.12);
+      animation: floatSpin 45s linear infinite reverse;
+    }
+
+    .hero-avatar {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 100%);
+      border-radius: 50%;
+    }
+
+    /* Floating tech icons around avatar */
+    .floating-icon {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));
+      z-index: 2;
+      cursor: default;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .floating-icon:hover {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 20px var(--glow-accent);
+    }
+
+    .floating-icon img,
+    .floating-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .fi-1 { top: 10%;  left: 5%; }
+    .fi-2 { top: 0%;   left: 45%; }
+    .fi-3 { top: 15%;  right: 0%; }
+    .fi-4 { top: 50%;  right: -5%; }
+    .fi-5 { bottom: 15%; right: 5%; }
+    .fi-6 { bottom: 5%;  left: 40%; }
+    .fi-7 { bottom: 20%; left: 0%; }
+    .fi-8 { top: 45%;  left: -10%; }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: var(--accent-gradient);
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .hero-cta-group { justify-content: center; }
+      .hero-visual { height: 380px; margin-top: 20px; }
+      .hero-avatar-ring { width: 200px; height: 200px; }
+      .hero-avatar { width: 170px; height: 170px; font-size: 3.5rem; }
+      .floating-icon { width: 44px; height: 44px; font-size: 1.1rem; }
+      .floating-icon img, .floating-icon svg { width: 22px; height: 22px; }
+    }
+
+    /* ========================================================
+       ABOUT SECTION
+       ======================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-image-frame {
+      width: 280px;
+      height: 330px;
+      border-radius: var(--radius-xl);
+      background: var(--accent-gradient);
+      padding: 3px;
+      position: relative;
+    }
+
+    .about-image-frame::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border: 1px dashed var(--glass-border);
+      border-radius: calc(var(--radius-xl) + 10px);
+    }
+
+    .about-image-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: calc(var(--radius-xl) - 2px);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      overflow: hidden;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .stat-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-image-wrapper { margin-bottom: 20px; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .stat-card { padding: 16px; }
+    }
+
+    /* ========================================================
+       SKILLS SECTION
+       ======================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 32px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: var(--radius-lg);
+    }
+
+    .skill-card:hover::before {
+      opacity: 0.06;
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(108, 99, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon {
+      transform: scale(1.15) rotate(-5deg);
+      background: rgba(108, 99, 255, 0.2);
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      position: relative;
+    }
+
+    .skill-level {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    /* ========================================================
+       PROJECTS SECTION
+       ======================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      perspective: 800px;
+    }
+
+    .project-card-inner {
+      padding: 32px;
+      transition: transform 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .project-card:hover .project-card-inner {
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-1);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .project-tag {
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(108, 99, 255, 0.1);
+      color: var(--accent-2);
+      border: 1px solid rgba(108, 99, 255, 0.15);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent-1);
+    }
+
+    .project-link:hover { color: var(--accent-2); gap: 10px; }
+
+    .project-top-bar {
+      height: 4px;
+      background: var(--accent-gradient);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover .project-top-bar { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========================================================
+       EXPERIENCE / TIMELINE
+       ======================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      max-width: 700px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);
+      border-radius: 1px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -46px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 15px var(--glow-accent);
+    }
+
+    .timeline-dot::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(108, 99, 255, 0.3);
+    }
+
+    .timeline-card {
+      padding: 28px;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .timeline-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .timeline-desc li {
+      margin-bottom: 6px;
+      list-style: none;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline-desc li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+    }
+
+    /* ========================================================
+       CONTACT SECTION
+       ======================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 20px rgba(108, 99, 255, 0.12);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 140px; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(108, 99, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .contact-card:hover .contact-icon {
+      background: rgba(108, 99, 255, 0.2);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========================================================
+       FOOTER
+       ======================================================== */
+    .footer {
+      position: relative;
+      z-index: 1;
+      padding: 40px 0;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-link:hover {
+      background: var(--accent-1);
+      color: #fff;
+      border-color: var(--accent-1);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px var(--glow-accent);
+    }
+
+    /* ========================================================
+       MISC / PARTICLES (purely decorative)
+       ======================================================== */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-1);
+      border-radius: 50%;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-grid"></div>
+  <div class="bg-gradient-orb bg-orb-1"></div>
+  <div class="bg-gradient-orb bg-orb-2"></div>
+  <div class="bg-gradient-orb bg-orb-3"></div>
+
+  <!-- ============================
+       NAVBAR
+       ============================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">O<span>.</span>P</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <!-- Left: Text -->
+        <div class="hero-text">
+          <p class="hero-greeting reveal">&#60; Hello World /&#62;</p>
+          <h1 class="hero-name reveal reveal-delay-1">
+            I'm <span class="gradient-text">Onkar</span><br/>Pawar
+          </h1>
+          <p class="hero-role reveal reveal-delay-2">Full Stack Developer</p>
+          <p class="hero-desc reveal reveal-delay-3">
+            Crafting robust web applications with React, Spring Boot &amp; MySQL.
+            Passionate about clean code, intuitive interfaces, and turning ideas into working products.
+          </p>
+          <div class="hero-cta-group reveal reveal-delay-4">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Right: Floating avatar + tech icons -->
+        <div class="hero-visual parallax-container" id="heroParallax">
+          <div class="hero-avatar-ring antigravity float-2 parallax-element" data-depth="0.5">
+            <div class="hero-avatar">OP</div>
+          </div>
+
+          <!-- Floating tech icons -->
+          <div class="floating-icon fi-1 antigravity float-1 parallax-element" data-depth="0.8" title="Java">
+            <svg viewBox="0 0 128 128"><path fill="#E76F00" d="M47.6 98s-3 1.7 2.2 2.3c6.2.7 9.4.6 16.3-.7 0 0 1.8 1.1 4.3 2.1-15.3 6.6-34.7-.4-22.8-3.7zm-3.8-16.5s-3.4 2.5 1.9 3c6.8.7 11.9.8 21-1.1 0 0 1.3 1.3 3.3 2-18.5 5.4-39.1.4-26.2-3.9z"/><path fill="#5382A1" d="M69.3 61.8c3.8 4.4-1 8.4-1 8.4s9.7-5 5.3-11.3c-4.2-5.9-7.4-8.8 10-18.8 0 0-27.2 6.8-14.3 21.7z"/><path fill="#E76F00" d="M102.2 108.3s2.2 1.8-2.5 3.3c-8.8 2.7-36.7 3.5-44.4.1-2.8-1.2 2.5-2.9 4.1-3.2 1.7-.4 2.7-.3 2.7-.3-3.1-2.2-20 4.3-8.6 6.1 31.2 5.1 56.9-2.3 48.7-5.9zm-50-36.4s-14.2 3.4-5 4.6c3.9.5 11.6.4 18.8-.2 5.9-.5 11.8-1.6 11.8-1.6s-2.1.9-3.6 1.9c-14.4 3.8-42.3 2-34.3-1.8 6.8-3.3 12.3-2.9 12.3-2.9zm40.8 22.8c14.7-7.6 7.9-14.9 3.2-13.9-1.2.2-1.7.4-1.7.4s.4-.7 1.3-1c9.4-3.3 16.6 9.7-3 14.8 0 0 .2-.2.2-.3z"/><path fill="#5382A1" d="M80.4 1s8.1 8.1-7.7 20.6c-12.7 10-2.9 15.9 0 22.5-7.4-6.7-12.8-12.6-9.2-18.1 5.4-8.1 20.1-12 16.9-25z"/><path fill="#E76F00" d="M54.5 117.5c14.1.9 35.7-.5 36.2-7.2 0 0-1 2.5-11.7 4.5-12.1 2.3-27 2-35.8.6 0 0 1.8 1.5 11.3 2.1z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-2 antigravity-reverse float-3 parallax-element" data-depth="0.6" title="React">
+            <svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="11.4" fill="#61DAFB"/><path fill="#61DAFB" d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2 2.3-4.1 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.1 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2-2.3 4.1-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2s-4.6.1-6.9.2c2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5.3 3.8 10.9 6.4 16.5-2.6 5.6-4.8 11.2-6.4 16.5-2.2-.7-4.4-1.4-6.4-2.1C12.7 73.7 7 68.7 7 64zm24.7 22.9c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm60.1 2.4c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.5 2.3 1 4.5 1.4 6.6zm9.9-30.7c10 3.7 15.7 8.7 15.7 13.4 0 4.7-5.7 9.7-15.7 13.4-2 .8-4.2 1.5-6.4 2.1-1.6-5.3-3.8-10.9-6.4-16.5 2.6-5.6 4.8-11.2 6.4-16.5 2.2.6 4.4 1.3 6.4 2.1z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-3 antigravity float-4 parallax-element" data-depth="0.9" title="JavaScript">
+            <svg viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.21 58.943h-11.04c0 6.031-.043 12.04-.043 18.1 0 3.83.19 7.35-.382 8.43-1 2.512-3.513 3.287-5.903 2.803-2.43-.54-3.67-1.855-5.062-3.832l-.095-.165-9.411 5.746c1.59 3.2 3.86 5.954 6.72 7.762 4.199 2.654 9.845 3.511 15.769 2.069 3.862-1.085 7.181-3.462 8.924-7.02 2.537-4.7 1.985-10.476 1.961-16.905.064-5.57 0-11.13 0-16.738l.562-.25z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-4 antigravity-reverse float-5 parallax-element" data-depth="0.7" title="Spring Boot">
+            <svg viewBox="0 0 128 128"><path fill="#68BD45" d="M116.452 6.643a59.104 59.104 0 0 1-6.837 12.136A64.249 64.249 0 0 0 64.205-.026C28.984-.026.511 28.451.511 63.667a63.27 63.27 0 0 0 17.455 43.629l2.253 2.164a64.218 64.218 0 0 0 43.986 17.38c31.011 0 57.56-22.012 63.244-52.475-4.874 22.584-21.263 38.08-43.235 38.08-23.473 0-42.502-19.127-42.502-42.72 0-23.593 19.029-42.72 42.502-42.72 8.146 0 16.309 2.36 23.373 6.647l7.345-18.87a63.31 63.31 0 0 0-9.386-3.85l11.906-25.27z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-5 antigravity float-6 parallax-element" data-depth="0.85" title="MySQL">
+            <svg viewBox="0 0 128 128"><path fill="#00618A" d="M2.001 90.458h4.108V74.235l6.36 13.775c.756 1.635 1.752 2.223 3.6 2.223 1.848 0 2.833-.588 3.588-2.223l6.36-13.775v16.223h4.108V71.593c0-1.484-.798-2.223-2.244-2.223h-2.1c-1.344 0-2.1.378-2.7 1.722l-6.696 14.724-6.6-14.724c-.576-1.344-1.344-1.722-2.688-1.722h-2.1c-1.452 0-2.244.738-2.244 2.223v18.864h1.248zm37.14-18.87h-4.98c-.276 0-.504.228-.504.504v1.656c1.416-1.524 3.444-2.412 5.556-2.412 4.224 0 7.14 3.36 7.14 7.752 0 4.34-2.916 7.752-7.14 7.752-2.112 0-4.14-.888-5.556-2.412v7.7c0 .277.228.505.504.505H34.7c.276 0 .504-.228.504-.504V72.087c0-.276-.228-.504-.504-.504h-.06zm.504 7.5c0-2.556 1.584-4.464 4.116-4.464 2.388 0 4.104 1.908 4.104 4.464s-1.716 4.464-4.104 4.464c-2.532 0-4.116-1.908-4.116-4.464zm-1.944-7.5h.06c-.276 0-.504.228-.504.504v12.876c0 .276.228.504.504.504h-.06c-.276 0-.504-.228-.504-.504V72.087c0-.276.228-.504.504-.504zm38.4 0h-4.524c-.276 0-.504.228-.504.504v12.876c0 .276.228.504.504.504h4.524c4.932 0 8.256-2.988 8.256-6.942s-3.324-6.942-8.256-6.942zm0 10.584h-1.236v-7.296h1.236c3.576 0 5.124 1.476 5.124 3.648 0 2.172-1.548 3.648-5.124 3.648z"/><path fill="#E48E00" d="M85.901 88.31c-1.584 0-3.12-.588-3.12-1.908v-1.356c0-.276.228-.504.504-.504h.06c.276 0 .504.228.504.504v1.116c0 .696 1.056 1.128 2.052 1.128 1.284 0 2.148-.588 2.148-1.404 0-.78-.864-1.14-2.244-1.62-1.452-.504-3.12-1.068-3.12-2.676 0-1.488 1.32-2.376 3.252-2.376 1.392 0 2.952.528 2.952 1.788v1.188c0 .276-.228.504-.504.504h-.06c-.276 0-.504-.228-.504-.504V81.49c0-.612-.924-.972-1.884-.972-1.128 0-1.98.432-1.98 1.26 0 .672.924 1.02 2.256 1.488 1.416.504 3.108 1.08 3.108 2.808 0 1.548-1.356 2.232-3.42 2.232zm11.052-7.092c-4.224 0-7.14 3.36-7.14 7.752 0 4.34 2.916 7.752 7.14 7.752s7.14-3.408 7.14-7.752c0-4.392-2.916-7.752-7.14-7.752zm0 12.216c-2.388 0-4.104-1.908-4.104-4.464s1.716-4.464 4.104-4.464c2.388 0 4.104 1.908 4.104 4.464s-1.716 4.464-4.104 4.464zm13.596-12.216h-4.98c-.276 0-.504.228-.504.504v14.34c0 .276.228.504.504.504h.06c.276 0 .504-.228.504-.504V72.087c0-.276-.228-.504-.504-.504h-.06zm0 0c.276 0 .504.228.504.504v17.808c0 .276-.228.504-.504.504h-.06c-.276 0-.504-.228-.504-.504V72.087c0-.276.228-.504.504-.504h.06zm-.06 15.336h4.524c4.932 0 8.256-2.988 8.256-6.942s-3.324-6.942-8.256-6.942h-4.524c-.276 0-.504.228-.504.504v12.876c0 .276.228.504.504.504zm3.288-10.584h1.236c3.576 0 5.124 1.476 5.124 3.648 0 2.172-1.548 3.648-5.124 3.648h-1.236v-7.296z"/><path fill="#00618A" d="M58.509 90.458h4.968c1.488 0 2.244-.738 2.244-2.223V71.588h-4.108v16.53H58.51c-1.908 0-2.16-1.068-2.16-1.878V71.588h-4.108V86.59c0 2.19 1.86 3.864 6.264 3.864l.003.004z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-6 antigravity-reverse float-7 parallax-element" data-depth="0.65" title="HTML5">
+            <svg viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-7 antigravity float-8 parallax-element" data-depth="0.75" title="CSS3">
+            <svg viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711zm-.047 27.994v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711z"/></svg>
+          </div>
+
+          <div class="floating-icon fi-8 antigravity-reverse float-2 parallax-element" data-depth="0.55" title="Git">
+            <svg viewBox="0 0 128 128"><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 0 1-13.683 0 9.677 9.677 0 0 1-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 0 1 2.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 0 1 3.167-2.11V47.333a9.581 9.581 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 0 0 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 0 0-.001-11.501z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================
+       ABOUT
+       ============================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal">
+          <div class="about-image-frame antigravity float-3 parallax-element" data-depth="0.4">
+            <div class="about-image-inner">👨‍💻</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-label reveal">About Me</span>
+          <h2 class="section-title reveal reveal-delay-1">Passionate about building <span class="gradient-text">digital experiences</span></h2>
+          <div class="section-divider reveal reveal-delay-2"></div>
+          <p class="reveal reveal-delay-3">
+            I'm Onkar Pawar, a Computer Engineering student at Savitribai Phule Pune University (2023–2027),
+            studying at Navsahyadri Education Society's Group of Institutions, Naigaon, Pune.
+          </p>
+          <p class="reveal reveal-delay-4">
+            I specialize in Full Stack Development with expertise in Java, React, Spring Boot, and MySQL.
+            I'm driven by a love for clean, performant code and intuitive user interfaces that make technology
+            feel effortless.
+          </p>
+
+          <div class="about-stats reveal reveal-delay-5">
+            <div class="stat-card glass-card antigravity float-5">
+              <div class="stat-number gradient-text">3+</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat-card glass-card antigravity-reverse float-6">
+              <div class="stat-number gradient-text">8+</div>
+              <div class="stat-label">Tech Skills</div>
+            </div>
+            <div class="stat-card glass-card antigravity float-7">
+              <div class="stat-number gradient-text">2027</div>
+              <div class="stat-label">Graduating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       SKILLS
+       ============================ -->
+  <section id="skills">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-label reveal">My Toolkit</span>
+        <h2 class="section-title reveal reveal-delay-1">Technologies &amp; <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto 16px;">The tools and technologies I use to bring ideas to life.</p>
+        <div class="section-divider reveal reveal-delay-2" style="margin:0 auto 48px;"></div>
+      </div>
+
+      <div class="skills-grid" id="skillsParallax">
+        <!-- Skill cards with staggered float timing -->
+        <div class="skill-card glass-card antigravity float-1 reveal reveal-delay-1 parallax-element" data-depth="0.5">
+          <div class="skill-icon">☕</div>
+          <div class="skill-name">Java</div>
+          <div class="skill-level">Core & OOP</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity-reverse float-2 reveal reveal-delay-2 parallax-element" data-depth="0.6">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-level">ES6+ / DOM</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity float-3 reveal reveal-delay-3 parallax-element" data-depth="0.7">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React</div>
+          <div class="skill-level">Components & Hooks</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity-reverse float-4 reveal reveal-delay-4 parallax-element" data-depth="0.5">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">HTML & CSS</div>
+          <div class="skill-level">Semantic & Responsive</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity float-5 reveal reveal-delay-5 parallax-element" data-depth="0.8">
+          <div class="skill-icon">🍃</div>
+          <div class="skill-name">Spring Boot</div>
+          <div class="skill-level">REST APIs</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity-reverse float-6 reveal reveal-delay-6 parallax-element" data-depth="0.6">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">MySQL</div>
+          <div class="skill-level">Database Design</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity float-7 reveal reveal-delay-7 parallax-element" data-depth="0.7">
+          <div class="skill-icon">
+            <svg width="28" height="28" viewBox="0 0 128 128"><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 0 1-13.683 0 9.677 9.677 0 0 1-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 0 1 2.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 0 1 3.167-2.11V47.333a9.581 9.581 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 0 0 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 0 0-.001-11.501z"/></svg>
+          </div>
+          <div class="skill-name">Git</div>
+          <div class="skill-level">Version Control</div>
+        </div>
+
+        <div class="skill-card glass-card antigravity-reverse float-8 reveal reveal-delay-8 parallax-element" data-depth="0.5">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">VS Code & IntelliJ</div>
+          <div class="skill-level">IDE Mastery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PROJECTS
+       ============================ -->
+  <section id="projects">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-label reveal">Portfolio</span>
+        <h2 class="section-title reveal reveal-delay-1">Featured <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto 16px;">A selection of projects I've built to sharpen my skills and solve real problems.</p>
+        <div class="section-divider reveal reveal-delay-2" style="margin:0 auto 48px;"></div>
+      </div>
+
+      <div class="projects-grid" id="projectsParallax">
+        <!-- Project 1 -->
+        <div class="project-card glass-card antigravity float-1 reveal reveal-delay-1 parallax-element" data-depth="0.4">
+          <div class="project-top-bar"></div>
+          <div class="project-card-inner">
+            <span class="project-number">// 01</span>
+            <h3 class="project-title">Personal Portfolio</h3>
+            <p class="project-desc">
+              A responsive portfolio website to showcase my projects, skills, and contact information.
+              Focused on clean UI design and optimal performance.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+            </div>
+            <a href="https://github.com/onkarpawarwork-glitch" target="_blank" rel="noopener" class="project-link">
+              View on GitHub
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card antigravity-reverse float-3 reveal reveal-delay-2 parallax-element" data-depth="0.5">
+          <div class="project-top-bar"></div>
+          <div class="project-card-inner">
+            <span class="project-number">// 02</span>
+            <h3 class="project-title">News Website</h3>
+            <p class="project-desc">
+              A responsive news website UI that displays dynamic content using live APIs.
+              Enhanced my frontend skills with real-time data integration.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">React</span>
+            </div>
+            <a href="https://github.com/onkarpawarwork-glitch" target="_blank" rel="noopener" class="project-link">
+              View on GitHub
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card antigravity float-5 reveal reveal-delay-3 parallax-element" data-depth="0.6">
+          <div class="project-top-bar"></div>
+          <div class="project-card-inner">
+            <span class="project-number">// 03</span>
+            <h3 class="project-title">Student Management System</h3>
+            <p class="project-desc">
+              Full-stack system for managing student academic records. Backend modules handle
+              CRUD operations, business logic, and efficient data management.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">Spring Boot</span>
+            </div>
+            <a href="https://github.com/onkarpawarwork-glitch" target="_blank" rel="noopener" class="project-link">
+              View on GitHub
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       EXPERIENCE / TIMELINE
+       ============================ -->
+  <section id="experience">
+    <div class="container">
+      <span class="section-label reveal">Journey</span>
+      <h2 class="section-title reveal reveal-delay-1">Experience &amp; <span class="gradient-text">Learning</span></h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-dot antigravity float-2"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">2023 – Present</span>
+            <h3 class="timeline-title">Full Stack Java Development Training</h3>
+            <ul class="timeline-desc">
+              <li>Learned Core Java, MySQL, Spring Boot, and React</li>
+              <li>Built full-stack applications using industry-standard tools</li>
+              <li>Practiced MVC architecture and RESTful API design</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-dot antigravity float-4"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">2023 – 2027</span>
+            <h3 class="timeline-title">BE Computer Engineering</h3>
+            <ul class="timeline-desc">
+              <li>Savitribai Phule Pune University</li>
+              <li>Navsahyadri Education Society's Group of Institutions, Naigaon, Pune</li>
+              <li>Focused on software engineering, data structures, and algorithms</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-dot antigravity float-6"></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-date">Ongoing</span>
+            <h3 class="timeline-title">Leadership &amp; Self-Learning</h3>
+            <ul class="timeline-desc">
+              <li>Team Contributor on ERP System — database design &amp; backend</li>
+              <li>Built personal projects: News Website, Portfolio, Travel Website</li>
+              <li>Participated in testing, debugging, and performance improvements</li>
+              <li>Continuously improving Java, Spring Boot, React, and MySQL skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CONTACT
+       ============================ -->
+  <section id="contact">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-label reveal">Get In Touch</span>
+        <h2 class="section-title reveal reveal-delay-1">Let's <span class="gradient-text">Connect</span></h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin:0 auto 16px;">Have a project idea or want to collaborate? I'd love to hear from you.</p>
+        <div class="section-divider reveal reveal-delay-2" style="margin:0 auto 48px;"></div>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form reveal reveal-delay-3" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <input type="text" id="contactName" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" id="contactEmail" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <textarea id="contactMessage" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+            <span>Send Message</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+
+        <div class="contact-info">
+          <a href="mailto:ONKARPAWAR238@gmail.com" class="contact-card glass-card antigravity float-1 reveal reveal-delay-3 parallax-element" data-depth="0.3">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">ONKARPAWAR238@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="tel:+919322243230" class="contact-card glass-card antigravity-reverse float-3 reveal reveal-delay-4 parallax-element" data-depth="0.4">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">+91 9322243230</div>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/onkar-pawar-a6b0152bb" target="_blank" rel="noopener" class="contact-card glass-card antigravity float-5 reveal reveal-delay-5 parallax-element" data-depth="0.5">
+            <div class="contact-icon">💼</div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">Onkar Pawar</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/onkarpawarwork-glitch" target="_blank" rel="noopener" class="contact-card glass-card antigravity-reverse float-7 reveal reveal-delay-6 parallax-element" data-depth="0.35">
+            <div class="contact-icon">🐙</div>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">onkarpawarwork-glitch</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-text">
+          &copy; 2025 Onkar Pawar. Crafted with ☕ and code.
+        </p>
+        <div class="footer-socials">
+          <a href="https://github.com/onkarpawarwork-glitch" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/onkar-pawar-a6b0152bb" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:ONKARPAWAR238@gmail.com" class="footer-social-link" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================
+       JAVASCRIPT — ANTIGRAVITY ENGINE
+       ============================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ────────────────────────────────
+         1. NAVBAR SCROLL EFFECTS
+         ──────────────────────────────── */
+      const navbar = document.getElementById('navbar');
+      const navHamburger = document.getElementById('navHamburger');
+      const navLinks = document.getElementById('navLinks');
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+      }, { passive: true });
+
+      navHamburger.addEventListener('click', () => {
+        navHamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+
+      // Close mobile menu on link click
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navHamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      /* ────────────────────────────────
+         2. SCROLL REVEAL (IntersectionObserver)
+         ──────────────────────────────── */
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      /* ────────────────────────────────
+         3. MOUSE PARALLAX ENGINE
+         Shifts .parallax-element items based on
+         cursor position, weighted by data-depth.
+         Uses requestAnimationFrame for 60fps.
+         ──────────────────────────────── */
+      let mouseX = 0;
+      let mouseY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      const ease = 0.06; // lower = smoother lag
+
+      document.addEventListener('mousemove', (e) => {
+        // Normalize to center of viewport: -1 to 1
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      const parallaxElements = document.querySelectorAll('.parallax-element');
+
+      function animateParallax() {
+        // Lerp toward target for springy feel
+        currentX += (mouseX - currentX) * ease;
+        currentY += (mouseY - currentY) * ease;
+
+        parallaxElements.forEach(el => {
+          const depth = parseFloat(el.dataset.depth) || 0.5;
+          const moveX = currentX * depth * 30; // max 30px at depth 1
+          const moveY = currentY * depth * 30;
+
+          // Combine with existing CSS animation by using a CSS variable
+          el.style.setProperty('--px', `${moveX}px`);
+          el.style.setProperty('--py', `${moveY}px`);
+        });
+
+        requestAnimationFrame(animateParallax);
+      }
+
+      // Override transforms to layer parallax on top of float animation
+      // We inject a wrapper approach via CSS translate
+      const style = document.createElement('style');
+      style.textContent = `
+        .parallax-element {
+          translate: var(--px, 0px) var(--py, 0px);
+        }
+      `;
+      document.head.appendChild(style);
+
+      requestAnimationFrame(animateParallax);
+
+      /* ────────────────────────────────
+         4. 3D CARD TILT ON HOVER
+         ──────────────────────────────── */
+      const projectCards = document.querySelectorAll('.project-card');
+
+      projectCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -8;
+          const rotateY = ((x - centerX) / centerX) * 8;
+
+          card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+        });
+      });
+
+      /* ────────────────────────────────
+         5. CONTACT FORM HANDLER
+         ──────────────────────────────── */
+      window.handleSubmit = function (e) {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+
+        // Construct mailto link as fallback
+        const mailtoLink = `mailto:ONKARPAWAR238@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
+        window.open(mailtoLink, '_blank');
+
+        // Visual feedback
+        const btn = e.target.querySelector('.btn-primary');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span>Message Sent! ✓</span>';
+        btn.style.background = 'linear-gradient(135deg, #22c55e, #10b981)';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.background = '';
+          e.target.reset();
+        }, 2500);
+      };
+
+      /* ────────────────────────────────
+         6. SMOOTH SCROLL (for browsers that
+            don't support CSS scroll-behavior)
+         ──────────────────────────────── */
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* ────────────────────────────────
+         7. DYNAMIC PARTICLES (decorative)
+         ──────────────────────────────── */
+      function createParticles() {
+        const hero = document.getElementById('hero');
+        if (!hero) return;
+
+        for (let i = 0; i < 20; i++) {
+          const particle = document.createElement('div');
+          particle.classList.add('particle', 'antigravity');
+
+          const size = Math.random() * 4 + 2;
+          particle.style.width = size + 'px';
+          particle.style.height = size + 'px';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.top = Math.random() * 100 + '%';
+          particle.style.opacity = Math.random() * 0.3 + 0.05;
+          particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+          particle.style.animationDelay = -(Math.random() * 10) + 's';
+
+          // Random color between accent-1 and accent-2
+          particle.style.background = Math.random() > 0.5
+            ? 'var(--accent-1)'
+            : 'var(--accent-2)';
+
+          hero.appendChild(particle);
+        }
+      }
+
+      createParticles();
+
+    })();
+  </script>
+</body>
+</html>
